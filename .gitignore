@@ -1,0 +1,10 @@
+work/
+/results/
+validation/results/
+.nextflow*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+validation/fastq/
+validation/reference/
+validation/published/

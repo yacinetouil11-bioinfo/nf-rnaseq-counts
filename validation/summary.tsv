@@ -1,0 +1,9 @@
+measure	value
+genes_expressed	5865.0
+genes_clear	4872.0
+genes_twofold_different	407.0
+of_these_sharing_reads	0.9435
+others_sharing_reads	0.1116
+samples_matching_themselves	8.0
+fold_change_correlation_all	0.9386
+fold_change_correlation_clear	0.9854

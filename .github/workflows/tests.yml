@@ -1,0 +1,33 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas pytest ruff
+      - run: ruff check .
+      - run: pytest tests/test_scripts.py
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: "26.10.6"
+      - run: nextflow lint .
+      - run: nextflow run . -profile test,docker
+      - run: pip install pandas pytest
+      - run: pytest tests/test_results.py

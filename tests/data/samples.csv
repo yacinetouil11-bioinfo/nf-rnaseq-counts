@@ -1,0 +1,5 @@
+sample,lane,fastq_1,fastq_2
+wt_1,1,wt_1_L1.fastq.gz,
+wt_1,2,wt_1_L2.fastq.gz,
+snf2_1,1,snf2_1_L1.fastq.gz,
+simulated,1,simulated_R1.fastq.gz,simulated_R2.fastq.gz
